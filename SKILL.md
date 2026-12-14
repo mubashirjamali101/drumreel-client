@@ -13,10 +13,10 @@ Use **only** the public npm package / repo **`drumreel`** ([mubashirjamali101/dr
 ## Install
 
 ```bash
-npx -y drumreel --help          # once published to npm
-npm install -g drumreel          # once published to npm
+npx -y drumreel --help
+npm install -g drumreel
 
-# until then, from source:
+# or build from source:
 git clone https://github.com/mubashirjamali101/drumreel-client.git
 cd drumreel-client && npm ci && npm run build && node dist/cli.js --help
 ```

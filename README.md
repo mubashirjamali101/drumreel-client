@@ -6,16 +6,16 @@ Thin CLI + MCP client for **hosted** Drumreel walkthrough jobs. Talks HTTP to th
 
 **This package is API-only.** It does **not** bundle Playwright, does **not** run scenario YAML, and does **not** rehearse/record/render offline. Agents must use this package — never clone or install the private recorder.
 
-> **Publish status:** not on npm yet. Publishing (and reserving the `drumreel` name) is done manually by the maintainer — there is no automated publish workflow. Until then, install from git.
+> **npm:** `drumreel` — published by the maintainer via the `Publish` GitHub Actions workflow (on `v*` tags, with npm provenance).
 
 ## Install
 
 ```bash
-npx -y drumreel --help      # once published
-npm install -g drumreel     # once published
+npx -y drumreel --help
+npm install -g drumreel
 ```
 
-### From this repo (today)
+### From source
 
 ```bash
 git clone https://github.com/mubashirjamali101/drumreel-client.git
