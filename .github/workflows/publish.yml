@@ -1,7 +1,14 @@
 name: Publish
 
-# Publishes the public thin client to npm with provenance. Triggered by a
-# version tag (e.g. v0.1.0) or manually from the Actions tab.
+# Publishes the public thin client to npm using Trusted Publishing (OIDC).
+# No NPM_TOKEN secret: npm authenticates via the GitHub Actions OIDC token and
+# generates provenance automatically. Configure the trusted publisher once at
+#   npmjs.com -> drumreel -> Settings -> Trusted Publisher
+#     Organization or user: mubashirjamali101
+#     Repository:           drumreel-client
+#     Workflow filename:    publish.yml
+#     Allowed actions:      enable "npm publish"
+# Trusted publishing requires npm CLI >= 11.5.1 and Node >= 22.14.0.
 on:
   push:
     tags: ["v*"]
@@ -9,7 +16,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # required for npm provenance
+  id-token: write # required for OIDC trusted publishing
 
 concurrency:
   group: publish-${{ github.ref }}
@@ -25,13 +32,13 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
-          cache: npm
+      - name: Use npm CLI >= 11.5.1 (trusted publishing)
+        run: npm install -g npm@latest
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Trusted publishing authenticates via OIDC; provenance is automatic.
+      - run: npm publish --access public
